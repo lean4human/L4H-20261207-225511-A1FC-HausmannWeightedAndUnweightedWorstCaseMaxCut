@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each odd integer $g\\ge 5$, let $\\mathcal G_g$ be the class of finite simple graphs with at least one edge and maximum degree at most three",
+      "id": "graph-domain",
+      "lean_fragment": "structure HausmannQuestion51.GirthClass (g : ℕ) where\n  n : ℕ\n  graph : SimpleGraph (Fin n)\n  hasEdge : graph.edgeSet.Nonempty\n  subcubic : ∀ v, (graph.neighborSet v).ncard ≤ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in which every odd cycle has length at least $g$. This includes bipartite graphs with at least one edge and maximum degree at most three.",
+      "id": "odd-girth",
+      "lean_fragment": "  oddGirthAtLeast : ∀ {v} (p : graph.Walk v v), p.IsCycle → Odd p.length → g ≤ p.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative edge weighting $w:E(G)\\to[0,\\infty)$, let $w(G)=\\sum_{e\\in E(G)}w(e)$",
+      "id": "weight-domain",
+      "lean_fragment": "noncomputable def HausmannQuestion51.totalWeight {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ≥0) : ℝ≥0 := by\n  classical\n  exact ∑ e, w e\n\n/-- Nonnegative edge weights of strictly positive total weight. -/\nnoncomputable def HausmannQuestion51.PositiveWeighting {n : ℕ} (G : SimpleGraph (Fin n)) :=\n  {w : G.edgeSet → ℝ≥0 // 0 < HausmannQuestion51.totalWeight G w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each maximum ranges over all partitions of the vertices into two sides.",
+      "id": "crossing-cut",
+      "lean_fragment": "noncomputable def HausmannQuestion51.cutWeight {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ≥0)\n    (S : Finset (Fin n)) : ℝ≥0 := by\n  classical\n  exact ∑ e : G.edgeSet, if ∃ u ∈ S, ∃ v ∉ S, e.val = s(u, v) then w e else 0\n\n/-- The maximum cut weight over all vertex subsets. -/\nnoncomputable def HausmannQuestion51.maxCut {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ≥0) : ℝ≥0 :=\n  Finset.univ.sup (HausmannQuestion51.cutWeight G w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_g^{\\mathrm{unw}}=\\inf_{G\\in\\mathcal G_g}\\frac{\\operatorname{mc}(G)}{|E(G)|}",
+      "id": "ratios",
+      "lean_fragment": "noncomputable def HausmannQuestion51.weightedRatio {n : ℕ} (G : SimpleGraph (Fin n)) (w : HausmannQuestion51.PositiveWeighting G) : ℝ :=\n  (HausmannQuestion51.maxCut G w.val : ℝ) / (HausmannQuestion51.totalWeight G w.val : ℝ)\n\n/-- The maximum number of crossing edges divided by the number of edges. -/\nnoncomputable def HausmannQuestion51.unweightedRatio {n : ℕ} (G : SimpleGraph (Fin n)) : ℝ :=\n  (HausmannQuestion51.maxCut G (fun _ => 1) : ℝ) / (Nat.card G.edgeSet : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad\nb_g^{\\mathrm{wt}}=\\inf_{G\\in\\mathcal G_g}\n  \\inf_{\\substack{w:E(G)\\to[0,\\infty)\\\\w(G)>0}}",
+      "id": "class-infima",
+      "lean_fragment": "noncomputable def HausmannQuestion51.worstWeighted (g : ℕ) : ℝ :=\n  sInf (Set.range fun G : HausmannQuestion51.GirthClass g =>\n    sInf (Set.range (HausmannQuestion51.weightedRatio G.graph)))\n\nnoncomputable def HausmannQuestion51.worstUnweighted (g : ℕ) : ℝ :=\n  sInf (Set.range fun G : HausmannQuestion51.GirthClass g => HausmannQuestion51.unweightedRatio G.graph)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd integer $g\\ge 5$, is $b_g^{\\mathrm{wt}}=b_g^{\\mathrm{unw}}$?",
+      "id": "question-5-1",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ g : ℕ, Odd g → 5 ≤ g →\n    HausmannQuestion51.worstWeighted g = HausmannQuestion51.worstUnweighted g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5412435a231e4ee4f0ae80269e6f24ba9958ec3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the universal equality of two real class infima, with the weighted ratio first minimized in the sense of an infimum over positive-total edge weights.",
+      "credit": "Will Hausmann posed Question 5.1 in arXiv:2611.05178v1, §5, and established the weighted-to-unweighted inequality there by taking uniform edge weights.",
+      "motivation": "For each odd-girth class, equality would transfer the best lower bound for unweighted Max Cut to every admissible nonnegative weighting.",
+      "statement": "For each odd integer $g\\ge 5$, let $\\mathcal G_g$ be the class of finite simple graphs with at least one edge and maximum degree at most three in which every odd cycle has length at least $g$. This includes bipartite graphs with at least one edge and maximum degree at most three.\n\nFor $G\\in\\mathcal G_g$, let $\\operatorname{mc}(G)$ be the maximum number of edges crossing a cut of $G$. For a nonnegative edge weighting $w:E(G)\\to[0,\\infty)$, let $w(G)=\\sum_{e\\in E(G)}w(e)$ and let $\\operatorname{mc}(G,w)$ be the maximum total weight of edges crossing a cut. Each maximum ranges over all partitions of the vertices into two sides.\n\nDefine\n$$\nb_g^{\\mathrm{unw}}=\\inf_{G\\in\\mathcal G_g}\\frac{\\operatorname{mc}(G)}{|E(G)|},\n\\qquad\nb_g^{\\mathrm{wt}}=\\inf_{G\\in\\mathcal G_g}\n  \\inf_{\\substack{w:E(G)\\to[0,\\infty)\\\\w(G)>0}}\n  \\frac{\\operatorname{mc}(G,w)}{w(G)}.\n$$\n\nFor every odd integer $g\\ge 5$, is $b_g^{\\mathrm{wt}}=b_g^{\\mathrm{unw}}$?",
+      "title": "Hausmann’s Question 5.1 on weighted and unweighted worst-case Max Cut ratios"
+    },
+    "zh": {
+      "contribution": "Lean 命题比较同一图类上的两个实数下确界。加权一侧先对给定图中总权重严格为正的全部非负边权取下确界。",
+      "credit": "Will Hausmann 在 arXiv:2611.05178v1 第 5 节提出问题 5.1，并用等权给出加权下确界不超过不加权下确界的方向。",
+      "motivation": "若两个下确界相等，每个奇围长图类中不加权最大割比例的最优下界也适用于任意总权重为正的非负边权。",
+      "statement": "对每个奇整数 $g\\ge 5$，令 $\\mathcal G_g$ 为满足以下条件的有限简单图全体：至少有一条边，每个顶点的度至多为三，且每个奇圈的长度至少为 $g$。满足边数和度数条件的二分图也属于这个图类。\n\n对 $G\\in\\mathcal G_g$，令 $\\operatorname{mc}(G)$ 为一个割所能割开的最大边数。对非负边权函数 $w:E(G)\\to[0,\\infty)$，令 $w(G)=\\sum_{e\\in E(G)}w(e)$，并令 $\\operatorname{mc}(G,w)$ 为一个割所能割开的边的最大总权重。两个最大值都取遍将顶点分成两侧的所有方式。\n\n定义\n$$\nb_g^{\\mathrm{unw}}=\\inf_{G\\in\\mathcal G_g}\\frac{\\operatorname{mc}(G)}{|E(G)|},\n\\qquad\nb_g^{\\mathrm{wt}}=\\inf_{G\\in\\mathcal G_g}\n  \\inf_{\\substack{w:E(G)\\to[0,\\infty)\\\\w(G)>0}}\n  \\frac{\\operatorname{mc}(G,w)}{w(G)}.\n$$\n\n是否对每个奇整数 $g\\ge 5$ 都有 $b_g^{\\mathrm{wt}}=b_g^{\\mathrm{unw}}$？",
+      "title": "Hausmann 的问题 5.1：次三正则图的加权与不加权最坏最大割比例"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-225511-A1FC-HausmannWeightedAndUnweightedWorstCaseMaxCut",
+  "review_scope": {
+    "boundary_cases": "Includes g = 5, degree three, cycles of length exactly g, bipartite graphs, disconnected graphs, isolated vertices and zero individual weights. Edge-free graphs and zero-total weightings are excluded. Even cycles can have any length allowed in a simple graph.",
+    "correspondence": {
+      "conclusion": "The last two Lean lines assert that worstWeighted g equals worstUnweighted g for all eligible g. The source asks exactly this equality of the two class infima.",
+      "correspondence": "Transport along a bijection of a finite vertex set with Fin n preserves adjacency, degrees, cycles and cuts. The induced edge bijection transports all admissible weights and preserves totals, quotients and their infima.",
+      "definitions": "Sections 1 and 5 define simple graphs, cuts, unit weights and positive-total weighted ratios. GirthClass, totalWeight, PositiveWeighting, cutWeight and maxCut implement those definitions, and the ratio functions take the corresponding quotients in ℝ.",
+      "hypotheses": "The source restricts g to odd integers at least five. Both class infima require at least one edge, degree at most three and every odd cycle of length at least g. The inner weights are nonnegative with strictly positive total.",
+      "reviewer": "site-review-_0HwAc6x7k4G1I4pAuANanOzwaoIc8fXRvBqf20WFPE",
+      "scope": "This is the single universal assertion of Question 5.1. The Wagner example concerns the change on an individual graph. The separate sharp-value and structural questions numbered 5.2 through 5.5 have their own statements.",
+      "source_statement": "Will Hausmann, Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1, §5 Question 5.1 reads “For every odd integer $g\\geq 5$, is $b_{g}^{\\mathrm{wt}}=b_{g}^{\\mathrm{unw}}?$”"
+    },
+    "dependencies": "The frozen file imports Mathlib and defines all problem-specific terms directly. I elaborated that GitHub file with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 using --trust=0 and warnings as errors.",
+    "domains": "Naturals satisfying oddness and g ≥ 5 model the source’s odd integers in this interval. Fin n permits every finite vertex count. Unordered edges form the weight domain, the weights are in NNReal, and all quotients and infima are in ℝ.",
+    "nonvacuity": "K₂ is in every class and each graph with an edge admits unit weights. The finite cut index contains the empty cut, and each real ratio lies in [0,1], so all real infima use nonempty sets bounded below.",
+    "preparer": "site-publication-f5412435a231e4ee4f0ae80269e6f24ba9958ec3",
+    "reviewer": "site-review-_0HwAc6x7k4G1I4pAuANanOzwaoIc8fXRvBqf20WFPE",
+    "source_sha256": "c30c2eadc7a666bf494f2979f39dd5c8044ac09a2a541e085e1d3705e69d4fc5",
+    "target_digest": "2dea18ca5b767901456bede5007e1f37d5bdfa8717dea9725273c208506e19cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Hausmann"
+    ],
+    "locator": "arXiv:2611.05178v1, §5 (Conclusion), Question 5.1.",
+    "path": "README.md",
+    "prior_credit": "Will Hausmann posed Question 5.1 in §5, where he derives the inequality from weighted to unweighted worst-case ratios using uniform weights.",
+    "revision": "f5412435a231e4ee4f0ae80269e6f24ba9958ec3",
+    "sha256": "c30c2eadc7a666bf494f2979f39dd5c8044ac09a2a541e085e1d3705e69d4fc5"
+  },
+  "source_digest": "c30c2eadc7a666bf494f2979f39dd5c8044ac09a2a541e085e1d3705e69d4fc5",
+  "sources": {
+    "README.md": {
+      "sha256": "c30c2eadc7a666bf494f2979f39dd5c8044ac09a2a541e085e1d3705e69d4fc5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators NNReal\n\n/-- Finite simple subcubic graphs with an edge and no odd cycle shorter than `g`. -/\nstructure HausmannQuestion51.GirthClass (g : ℕ) where\n  n : ℕ\n  graph : SimpleGraph (Fin n)\n  hasEdge : graph.edgeSet.Nonempty\n  subcubic : ∀ v, (graph.neighborSet v).ncard ≤ 3\n  oddGirthAtLeast : ∀ {v} (p : graph.Walk v v), p.IsCycle → Odd p.length → g ≤ p.length\n\n/-- The edge weight summed over unordered edges. -/\nnoncomputable def HausmannQuestion51.totalWeight {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ≥0) : ℝ≥0 := by\n  classical\n  exact ∑ e, w e\n\n/-- Nonnegative edge weights of strictly positive total weight. -/\nnoncomputable def HausmannQuestion51.PositiveWeighting {n : ℕ} (G : SimpleGraph (Fin n)) :=\n  {w : G.edgeSet → ℝ≥0 // 0 < HausmannQuestion51.totalWeight G w}\n\n/-- The weight of the cut with sides `S` and its complement. -/\nnoncomputable def HausmannQuestion51.cutWeight {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ≥0)\n    (S : Finset (Fin n)) : ℝ≥0 := by\n  classical\n  exact ∑ e : G.edgeSet, if ∃ u ∈ S, ∃ v ∉ S, e.val = s(u, v) then w e else 0\n\n/-- The maximum cut weight over all vertex subsets. -/\nnoncomputable def HausmannQuestion51.maxCut {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ≥0) : ℝ≥0 :=\n  Finset.univ.sup (HausmannQuestion51.cutWeight G w)\n\n/-- The maximum cut weight divided by total edge weight. -/\nnoncomputable def HausmannQuestion51.weightedRatio {n : ℕ} (G : SimpleGraph (Fin n)) (w : HausmannQuestion51.PositiveWeighting G) : ℝ :=\n  (HausmannQuestion51.maxCut G w.val : ℝ) / (HausmannQuestion51.totalWeight G w.val : ℝ)\n\n/-- The maximum number of crossing edges divided by the number of edges. -/\nnoncomputable def HausmannQuestion51.unweightedRatio {n : ℕ} (G : SimpleGraph (Fin n)) : ℝ :=\n  (HausmannQuestion51.maxCut G (fun _ => 1) : ℝ) / (Nat.card G.edgeSet : ℝ)\n\nnoncomputable def HausmannQuestion51.worstWeighted (g : ℕ) : ℝ :=\n  sInf (Set.range fun G : HausmannQuestion51.GirthClass g =>\n    sInf (Set.range (HausmannQuestion51.weightedRatio G.graph)))\n\nnoncomputable def HausmannQuestion51.worstUnweighted (g : ℕ) : ℝ :=\n  sInf (Set.range fun G : HausmannQuestion51.GirthClass g => HausmannQuestion51.unweightedRatio G.graph)\n\n/-- The affirmative assertion in Will Hausmann's Question 5.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ g : ℕ, Odd g → 5 ≤ g →\n    HausmannQuestion51.worstWeighted g = HausmannQuestion51.worstUnweighted g\n",
+    "state": "preparing",
+    "target_digest": "2dea18ca5b767901456bede5007e1f37d5bdfa8717dea9725273c208506e19cf"
+  },
+  "target_id": "proposition"
+}
