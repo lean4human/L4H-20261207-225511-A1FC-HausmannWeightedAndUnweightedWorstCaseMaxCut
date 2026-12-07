@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree three is allowed. Isolated vertices and disconnected graphs are allowed. Graphs with zero edges are excluded by the explicit edge witness.",
+      "clause": "graph-domain",
+      "conclusion": "Both class infima range over GirthClass g. Relabelling transports every cut and weighting bijectively and leaves both ratios invariant.",
+      "definitions": "A finite graph can be relabelled by a bijection onto Fin n. SimpleGraph has symmetric irreflexive adjacency, and transport preserves adjacency, neighbor cardinalities, and unordered edges.",
+      "dependencies": "The source graph conventions in §1 and class in §5 determine this definition. Mathlib supplies SimpleGraph, edgeSet, neighborSet and ncard.",
+      "hypotheses": "edgeSet.Nonempty requires at least one edge and neighborSet.ncard ≤ 3 is the degree bound at each vertex of a finite graph.",
+      "nonvacuity": "The simple graph K₂ on Fin 2 has one edge, degree one at both vertices, and no odd cycle, so it supplies an element for each g.",
+      "quantifiers": "The type ranges over arbitrary natural vertex counts n and every simple graph on Fin n. The degree condition quantifies over each vertex.",
+      "scope_and_credit": "The source says “A graph is cubic if every vertex has degree exactly three, and subcubic if every vertex has degree at most three.” Hausmann uses the subcubic class in §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cycle of length g is allowed, even cycles impose no restriction, and bipartite graphs satisfy the condition vacuously.",
+      "clause": "odd-girth",
+      "conclusion": "The inequality g ≤ p.length for each odd cycle is equivalent to the minimum odd-cycle length being at least g whenever odd cycles exist.",
+      "definitions": "Mathlib Walk.IsCycle imposes the simple-cycle condition. Indeed, only the common start and end vertex is repeated, and Walk.length counts edges.",
+      "dependencies": "Uses Mathlib SimpleGraph.Walk, IsCycle, length, and Odd on naturals. Relabelling preserves the walk length and cycle condition.",
+      "hypotheses": "Odd p.length singles out odd cycles among IsCycle walks. All graphs already satisfy the finiteness, nonempty edge and degree conditions.",
+      "nonvacuity": "The one-edge graph is admitted for every g. The cycle graph C_g is an admitted nonbipartite example for each odd g at least five.",
+      "quantifiers": "The field ranges over every base vertex and every closed walk based there. Each simple cycle admits such a representation.",
+      "scope_and_credit": "The §1 definition is “The odd girth of $G$ is the length of its shortest odd cycle.” The §5 class explicitly includes bipartite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual weights may be zero. The all-zero assignment is excluded and there is no strict positivity condition on individual edges.",
+      "clause": "weight-domain",
+      "conclusion": "The weighted ratio receives precisely all admissible w for each G and hence always has a strictly positive denominator.",
+      "definitions": "NNReal models the real interval [0,∞). The finite sum in totalWeight uses the edge subtype, so every actual edge contributes once.",
+      "dependencies": "The domain uses the §1 nonnegative weights, the §5 positive total, Mathlib NNReal, and the finite enumeration of the unordered edge subtype.",
+      "hypotheses": "PositiveWeighting is the subtype of those assignments for which the totalWeight is strictly positive, as in the inner domain in §5.",
+      "nonvacuity": "The constant-one assignment is admissible for each graph in the class since its total weight is the strictly positive edge count.",
+      "quantifiers": "For every fixed graph the function space consists of assignments of an independent nonnegative real to each actual unordered edge.",
+      "scope_and_credit": "Section 1 starts “Let $G=(V,E,w)$ be a finite simple edge-weighted graph with weight function $w:E\\to[0,\\infty)$.” The positive total appears in §5 display S5.Ex43.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Complements duplicate the same cut value harmlessly. Empty or full sides have weight zero, and a graph with an edge admits a cut crossing an edge.",
+      "clause": "crossing-cut",
+      "conclusion": "cutWeight computes the weight of the edges crossing this cut and maxCut takes the maximum of these values because the index set is finite and nonempty.",
+      "definitions": "For an actual unordered edge e, the witness u ∈ S and v ∉ S with e.val = s(u, v) is exactly the crossing condition. The sum adds w e once when that condition holds.",
+      "dependencies": "The calculation uses the §1 crossing-edge convention, Mathlib unordered pairs Sym2, finite sums and Finset.sup in the linear order on NNReal.",
+      "hypotheses": "Weights are nonnegative. The Finset index supplies a whole vertex side, even for disconnected graphs and graphs with isolated vertices.",
+      "nonvacuity": "The empty subset supplies an index. A singleton containing one endpoint of a positive-weight edge gives a strictly positive cut for an admissible weighting.",
+      "quantifiers": "The finite supremum visits all Finsets S of Fin n. Each ordered choice of a vertex side determines the cut with its complement, and every bipartition is represented.",
+      "scope_and_credit": "Hausmann writes “The Max Cut problem asks for a cut of maximum total weight, which we denote by $\\operatorname{mc}(G,w)$.” in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both ratios lie in [0,1] because each cut sums over a subset of all edges with nonnegative weights. For K₂, both ratios are one.",
+      "clause": "ratios",
+      "conclusion": "The quotients are formed in ℝ after coercion, yielding the maximum weight divided by the total weight and the maximum crossing count divided by the edge count.",
+      "definitions": "In the unweighted numerator the sum of unit weights counts the crossing edges, so its maximum counts the most crossing edges. Nat.card G.edgeSet is the total edge count.",
+      "dependencies": "Uses cutWeight, maxCut, totalWeight, PositiveWeighting, finite edge cardinality and the real coercions. The source ratios are in §5 paragraph 1.",
+      "hypotheses": "The unweighted edge count is positive for GirthClass g. The positive total in PositiveWeighting makes the weighted denominator positive.",
+      "nonvacuity": "The class contains K₂ at each g. Its single edge may be given weight one, which gives an explicit admissible quotient on both sides.",
+      "quantifiers": "The weighted ratio is evaluated at each admissible weighting of each graph, and the unweighted ratio at each graph in the same class.",
+      "scope_and_credit": "Hausmann’s §5 defines $b(G)=\\frac{\\operatorname{mc}(G)}{|E(G)|}$ and $b(G,w)=\\frac{\\operatorname{mc}(G,w)}{w(G)}$. Section 1 identifies unit weights with the unweighted maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no bound on vertex count and no attainment assumption. Bipartite graphs participate in both outer ranges.",
+      "clause": "class-infima",
+      "conclusion": "The Lean expressions are the two real class infima of §5 display S5.Ex43. The infima can express worst-case ratios even without attained minima.",
+      "definitions": "sInf of Set.range of the corresponding real ratio implements each source infimum. The weighted definition nests the infimum over weights inside the graph infimum.",
+      "dependencies": "Uses the same GirthClass on both sides and PositiveWeighting only for the inner range, along with Mathlib’s Set.range and real sInf.",
+      "hypotheses": "Every set of ratios lies in [0,1], each fixed graph admits unit weights, and K₂ shows the outer graph class is inhabited for every g.",
+      "nonvacuity": "These ranges are nonempty and bounded below by zero, including the outer weighted range since every inner infimum also lies in [0,1].",
+      "quantifiers": "For fixed g both outer ranges quantify over all graphs in GirthClass g. For each graph the weighted inner range quantifies over its own admissible assignments.",
+      "scope_and_credit": "Display S5.Ex43 reads “$b_{g}^{\\mathrm{unw}}=\\inf_{G\\in\\mathcal{G}_{g}}b(G)\\qquad\\text{and}\\qquad b_{g}^{\\mathrm{wt}}=\\inf_{G\\in\\mathcal{G}_{g}}\\inf_{\\begin{subarray}{c}w:E(G)\\to[0,\\infty)\\\\ w(G)>0\\end{subarray}}b(G,w).$”",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary g = 5 is included, even g and values below 5 are excluded, and all larger odd values are included.",
+      "clause": "question-5-1",
+      "conclusion": "wishpool_target_prop is exactly the affirmative assertion of equality. A disproof must establish its negation, for example via a strict inequality for one admissible g.",
+      "definitions": "worstWeighted and worstUnweighted denote the real infima from §5, computed on the same graph class for each parameter g.",
+      "dependencies": "The source immediately preceding the question proves the direction b_g^wt ≤ b_g^unw by uniform weights. The formal target is the whole equality of the class infima.",
+      "hypotheses": "The only outer restrictions are oddness and g ≥ 5. Graph and weight hypotheses are internal to the ranges defining the two infima.",
+      "nonvacuity": "The parameter 5 meets both restrictions. K₂ supplies a graph and unit weights, and all ranges used by the equality are nonempty and bounded below.",
+      "quantifiers": "The universal quantifier is over g : ℕ with Odd g and 5 ≤ g. These natural numbers biject with all odd integers at least five.",
+      "scope_and_credit": "The printed Question 5.1 reads “For every odd integer $g\\geq 5$, is $b_{g}^{\\mathrm{wt}}=b_{g}^{\\mathrm{unw}}?$” It is asked by Will Hausmann in the version dated 3 November 2026.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65aace37d07ef25c5703e481b67516b1522f7c227494a3a2566a3b4e1c4ecac4",
+  "repository": "lean4human/L4H-20261207-225511-A1FC-HausmannWeightedAndUnweightedWorstCaseMaxCut",
+  "reviewer_operation": "site-review-_0HwAc6x7k4G1I4pAuANanOzwaoIc8fXRvBqf20WFPE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I opened the versioned arXiv HTML at https://arxiv.org/html/2611.05178v1#S5.Thmtheorem1 and compared §1, §5 paragraphs 1–3, display S5.Ex43, and the numbered question with the two frozen GitHub files. The class paragraph reads “For each odd integer $g\\geq 5$, let $\\mathcal{G}_{g}$ be the class of finite simple subcubic graphs with at least one edge and odd girth at least $g$, including bipartite graphs.” The complete numbered question reads “For every odd integer $g\\geq 5$, is $b_{g}^{\\mathrm{wt}}=b_{g}^{\\mathrm{unw}}?$” The graph, odd-cycle, weighting, cut, ratio and infimum clauses cover the definitions used by the question and preserve all domains, hypotheses and its equality. The clause excerpts are exact substrings of the frozen repository manuscript, with the paper wording and formula included in the audit reasoning. I checked that both portal translations retain these conditions. Section 5 gives the inequality from unit weights and its Wagner example does not establish strict inequality between the class infima. The lower bounds that follow are partial results. The four numbered questions after 5.1 have distinct conclusions.",
+  "source_digest": "c30c2eadc7a666bf494f2979f39dd5c8044ac09a2a541e085e1d3705e69d4fc5",
+  "target_id": "proposition"
+}
