@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-225511-A1FC-HausmannWeightedAndUnweightedWorstCaseMaxCut",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each odd integer $g\\ge 5$, let $\\mathcal G_g$ be the class of finite simple graphs with at least one edge and maximum degree at most three in which every odd cycle has length at least $g$. This includes bipartite graphs with at least one edge and maximum degree at most three.\n\nFor $G\\in\\mathcal G_g$, let $\\operatorname{mc}(G)$ be the maximum number of edges crossing a cut of $G$. For a nonnegative edge weighting $w:E(G)\\to[0,\\infty)$, let $w(G)=\\sum_{e\\in E(G)}w(e)$ and let $\\operatorname{mc}(G,w)$ be the maximum total weight of edges crossing a cut. Each maximum ranges over all partitions of the vertices into two sides.\n\nDefine\n$$\nb_g^{\\mathrm{unw}}=\\inf_{G\\in\\mathcal G_g}\\frac{\\operatorname{mc}(G)}{|E(G)|},\n\\qquad\nb_g^{\\mathrm{wt}}=\\inf_{G\\in\\mathcal G_g}\n  \\inf_{\\substack{w:E(G)\\to[0,\\infty)\\\\w(G)>0}}\n  \\frac{\\operatorname{mc}(G,w)}{w(G)}.\n$$\n\nFor every odd integer $g\\ge 5$, is $b_g^{\\mathrm{wt}}=b_g^{\\mathrm{unw}}$?",
+          "title": "Hausmann’s Question 5.1 on weighted and unweighted worst-case Max Cut ratios",
+          "value": "An affirmative answer would let sharp unweighted Max Cut lower bounds carry over to arbitrary nonnegative edge weights in each odd-girth class. Uniform weights already give the opposite bound."
+        },
+        "zh": {
+          "statement": "对每个奇整数 $g\\ge 5$，令 $\\mathcal G_g$ 为满足以下条件的有限简单图全体：至少有一条边，每个顶点的度至多为三，且每个奇圈的长度至少为 $g$。满足边数和度数条件的二分图也属于这个图类。\n\n对 $G\\in\\mathcal G_g$，令 $\\operatorname{mc}(G)$ 为一个割所能割开的最大边数。对非负边权函数 $w:E(G)\\to[0,\\infty)$，令 $w(G)=\\sum_{e\\in E(G)}w(e)$，并令 $\\operatorname{mc}(G,w)$ 为一个割所能割开的边的最大总权重。两个最大值都取遍将顶点分成两侧的所有方式。\n\n定义\n$$\nb_g^{\\mathrm{unw}}=\\inf_{G\\in\\mathcal G_g}\\frac{\\operatorname{mc}(G)}{|E(G)|},\n\\qquad\nb_g^{\\mathrm{wt}}=\\inf_{G\\in\\mathcal G_g}\n  \\inf_{\\substack{w:E(G)\\to[0,\\infty)\\\\w(G)>0}}\n  \\frac{\\operatorname{mc}(G,w)}{w(G)}.\n$$\n\n是否对每个奇整数 $g\\ge 5$ 都有 $b_g^{\\mathrm{wt}}=b_g^{\\mathrm{unw}}$？",
+          "title": "Hausmann 的问题 5.1：次三正则图的加权与不加权最坏最大割比例",
+          "value": "若答案为是，每个奇围长图类中不加权最大割的最优下界都适用于任意非负边权。取等权即可得到另一方向的不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Hausmann"
+        ],
+        "locator": "arXiv:2611.05178v1, §5 (Conclusion), Question 5.1.",
+        "path": "README.md",
+        "prior_credit": "Will Hausmann posed Question 5.1 in §5, where he derives the inequality from weighted to unweighted worst-case ratios using uniform weights.",
+        "revision": "f5412435a231e4ee4f0ae80269e6f24ba9958ec3",
+        "sha256": "c30c2eadc7a666bf494f2979f39dd5c8044ac09a2a541e085e1d3705e69d4fc5"
+      },
+      "state": "preparing",
+      "target_digest": "2dea18ca5b767901456bede5007e1f37d5bdfa8717dea9725273c208506e19cf"
+    }
+  }
 }
